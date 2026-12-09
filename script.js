@@ -44,7 +44,7 @@ document.getElementById("rsvpForm").addEventListener("submit", (event) => {
   const subject = encodeURIComponent("Ответ на приглашение — Сайаана и Прокопий");
   const body = encodeURIComponent(`Здравствуйте!\n\n${name}\n${attendance}\n\n19 декабря 2026, 13:00`);
   // Замените адрес ниже на почту, куда должны приходить ответы гостей.
-  window.location.href = `mailto:YOUR_EMAIL@example.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:pav.prokopii@gmail.com?subject=${subject}&body=${body}`;
   document.getElementById("formStatus").textContent =
     "Если почтовое приложение не открылось, напишите молодожёнам напрямую.";
 });
