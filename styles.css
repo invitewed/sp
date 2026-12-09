@@ -76,5 +76,40 @@ h2 em { color:var(--accent); font-weight:400; }
   .topbar { padding:18px 18px; } .music-toggle { padding:9px 12px; font-size:10px; }
   .hero { min-height:92svh; } .hero-flower.flower-one { right:5%; top:17%; } .hero-flower.flower-two { left:5%; bottom:13%; }
   .section { padding:82px 22px; } .countdown { gap:16px; } .countdown div { min-width:43px; }
+
+  /* Для планшетов и небольших экранов */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px; /* Увеличить шрифт для читаемости */
+    padding: 10px;
+  }
+  .container {
+    width: 100%;
+    padding: 15px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  /* Уменьшить отступы, сделать кнопки крупнее */
+  button, .btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+
+/* Для телефонов */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  .countdown {
+    flex-direction: column; /* Если обратный отсчёт в ряд — на телефоне в столбик */
+    gap: 10px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
