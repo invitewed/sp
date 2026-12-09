@@ -96,20 +96,3 @@ h2 em { color:var(--accent); font-weight:400; }
     font-size: 1rem;
   }
 }
-
-/* Для телефонов */
-@media (max-width: 480px) {
-  h1 {
-    font-size: 1.5rem;
-  }
-  .countdown {
-    flex-direction: column; /* Если обратный отсчёт в ряд — на телефоне в столбик */
-    gap: 10px;
-  }
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-}
-}
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
