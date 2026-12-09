@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="Приглашение на бракосочетание Сайааны и Прокопия — 19 декабря 2026 года.">
+  <title>Сайаана & Прокопий — 19 декабря 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="monogram" href="#home" aria-label="На главную">С <span>&</span> П</a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span id="musicLabel">Включить музыку</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-flower flower-one" aria-hidden="true">✳</div>
+      <div class="hero-flower flower-two" aria-hidden="true">✳</div>
+      <p class="eyebrow reveal">ПРИГЛАШЕНИЕ НА БРАКОСОЧЕТАНИЕ</p>
+      <h1 class="names reveal">Сайаана <span>&</span><br>Прокопий</h1>
+      <div class="fine-line reveal"></div>
+      <p class="hero-date reveal">19 декабря 2026</p>
+      <p class="hero-note reveal">С любовью приглашаем вас разделить<br>с нами один из самых важных дней</p>
+      <a class="scroll-cue" href="#invitation" aria-label="Прокрутить вниз"><span></span></a>
+    </section>
+
+    <section class="invitation section" id="invitation">
+      <p class="eyebrow">ДОРОГИЕ РОДНЫЕ И ДРУЗЬЯ</p>
+      <h2>Будем счастливы<br><em>видеть вас рядом</em></h2>
+      <p class="body-copy">В нашей жизни наступает особенный момент, и нам очень хочется разделить эту радость с вами. Будем ждать вас на нашем бракосочетании!</p>
+      <div class="date-card">
+        <span class="date-small">СУББОТА</span>
+        <span class="date-number">19</span>
+        <span class="date-month">ДЕКАБРЯ · 2026</span>
+        <span class="date-time">13:00</span>
+      </div>
+    </section>
+
+    <section class="countdown-section section">
+      <p class="eyebrow">ДО НАШЕГО ДНЯ ОСТАЛОСЬ</p>
+      <div class="countdown" aria-live="off">
+        <div><strong id="days">—</strong><span>дней</span></div>
+        <div><strong id="hours">—</strong><span>часов</span></div>
+        <div><strong id="minutes">—</strong><span>минут</span></div>
+        <div><strong id="seconds">—</strong><span>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="location section">
+      <p class="eyebrow">МЕСТО ВСТРЕЧИ</p>
+      <h2>Будем ждать<br><em>вас здесь</em></h2>
+      <div class="location-card">
+        <div class="location-mark">✳</div>
+        <p class="location-city">ЯКУТСК</p>
+        <h3>ул. Кирова, 5</h3>
+        <p class="location-time">19 декабря · начало в 13:00</p>
+        <a class="outline-button" href="https://2gis.ru/yakutsk/geo/7037510072928772" target="_blank" rel="noopener noreferrer">Открыть на карте <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="rsvp section">
+      <p class="eyebrow">ВАШ ОТВЕТ</p>
+      <h2>Вы будете<br><em>с нами?</em></h2>
+      <p class="body-copy">Пожалуйста, дайте нам знать, сможете ли вы разделить этот день вместе с нами.</p>
+      <form id="rsvpForm" class="rsvp-form">
+        <label for="guestName">Ваше имя</label>
+        <input id="guestName" name="guestName" type="text" placeholder="Как к вам обращаться?" required>
+        <label for="attendance">Сможете присутствовать?</label>
+        <select id="attendance" name="attendance" required>
+          <option value="" selected disabled>Выберите ответ</option>
+          <option value="С радостью буду!">Да, с радостью буду!</option>
+          <option value="К сожалению, не смогу прийти">К сожалению, не смогу прийти</option>
+        </select>
+        <button class="solid-button" type="submit">Отправить ответ <span>→</span></button>
+        <p class="form-hint">Откроется приложение электронной почты с готовым ответом.</p>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-ornament">✳</div>
+      <p class="footer-names">Сайаана <span>&</span> Прокопий</p>
+      <p class="footer-date">19 · 12 · 2026</p>
+      <p class="footer-thanks">С любовью будем ждать вас!</p>
+    </footer>
+  </main>
+
+  <audio id="backgroundMusic" loop preload="none">
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+  <script src="script.js"></script>
+</body>
+</html>
