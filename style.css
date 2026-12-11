@@ -375,3 +375,20 @@ footer p { font-style: italic; }
     min-height: 1100px;
   }
 }
+
+/* Фикс круглой отметки даты свадьбы */
+#days-grid button.wedding-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50% !important;
+  background: #fff4e8 !important;
+  color: #781d20 !important;
+  font-weight: 600;
+  box-shadow: 0 0 0 3px #d7b78d !important;
+  outline: 1px solid #d7b78d;
+  outline-offset: 3px;
+  z-index: 1;
+}
