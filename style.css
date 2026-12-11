@@ -347,3 +347,31 @@ footer p { font-style: italic; }
 .js-motion .date-section.is-visible .date-month,
 .js-motion .date-section.is-visible .date-big { opacity: 1; filter: blur(0); transform: translateY(0); }
 .js-motion .date-section.is-visible .date-bottom { transition-delay: .22s; }
+
+
+.google-form-wrapper {
+  width: 100%;
+  max-width: 650px;
+  margin: 35px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.google-form-wrapper iframe {
+  display: block;
+  width: 100%;
+  min-height: 1000px;
+  border: none;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .google-form-wrapper {
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  .google-form-wrapper iframe {
+    min-height: 1100px;
+  }
+}
