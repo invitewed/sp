@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-additions.css">
 </head>
 <body>
   <header class="topbar">
@@ -17,12 +18,30 @@
     <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
     <nav class="nav">
       <a href="#story">Наша история</a><a href="#schedule">Расписание</a>
-      <a href="#location">Локация</a><a href="#palette">Палитра</a><a href="#rsvp">Подтверждение</a>
+      <a href="#location">Локация</a><a href="#rsvp">Подтверждение</a>
     </nav>
     <a class="calendar-link" href="wedding.ics" download>Добавить в календарь</a>
   </header>
-
   <main>
+    <section class="date-section cover-date" aria-label="Приглашение на свадьбу">
+      <div class="cover-frame">
+        <p class="cover-overline">THE WEDDING INVITATION</p>
+        <div class="cover-divider"><span></span><i>✧</i><span></span></div>
+        <p class="cover-month">СУББОТА · ДЕКАБРЬ · 2026</p>
+        <div class="cover-date-number">
+          <span class="cover-day">19</span>
+          <span class="cover-month-number">12</span>
+        </div>
+        <div class="cover-divider cover-divider-bottom"><span></span><i>♡</i><span></span></div>
+        <h2 class="cover-title">
+          Приглашаем вас разделить с нами
+          <em>радость главного события</em>
+          в нашей жизни
+        </h2>
+        <a class="cover-scroll" href="#home">ОТКРЫТЬ ПРИГЛАШЕНИЕ <span>↓</span></a>
+      </div>
+    </section>
+
     <section class="hero section" id="home">
       <span class="hero-spark hero-spark-one" aria-hidden="true">✧</span><span class="hero-spark hero-spark-two" aria-hidden="true">✦</span>
       <div class="hero-kicker">С любовью приглашаем вас</div>
@@ -65,15 +84,6 @@
       </div>
     </section>
 
-    <section class="date-section section" aria-label="Дата свадьбы">
-      <div class="date-month"><span>ДЕКАБРЬ</span><em>2026</em></div>
-      <div class="date-layout">
-        <div class="date-big">19</div>
-        <p class="date-invite">Приглашаем вас разделить<br>с нами радость главного<br>события в нашей жизни</p>
-      </div>
-      <div class="date-big date-bottom">12</div>
-    </section>
-
     <section class="schedule section" id="schedule">
       <p class="eyebrow">Проведём этот день вместе</p>
       <h2>Свадебное расписание</h2>
@@ -91,21 +101,7 @@
         <img class="venue-image" src="assets/venue-interior.webp" alt="Интерьер гостевого дома 7 weekends">
         <p class="event-time">17:00</p>
         <h3>Гостевой дом «7 weekends»</h3>
-        <p>Золотой проезд, 21</p>
         <a class="outline-button" href="https://go.2gis.com/mnAWo" target="_blank" rel="noopener">Открыть на карте ↗</a>
-      </div>
-    </section>
-
-    <section class="palette-section section" id="palette">
-      <p class="eyebrow">Палитра нашего дня</p>
-      <h2>Цвета нашей свадьбы</h2>
-      <p class="lead">Будем рады, если в вашем образе появятся оттенки нашей праздничной палитры.</p>
-      <div class="palette-swatches" aria-label="Бордовый, винный, кремовый, шампань и золотистый">
-        <span style="--swatch:#761b1d"><small>Бордовый</small></span>
-        <span style="--swatch:#5d1517"><small>Винный</small></span>
-        <span style="--swatch:#f4eadf"><small>Кремовый</small></span>
-        <span style="--swatch:#d5b78e"><small>Шампань</small></span>
-        <span style="--swatch:#b99562"><small>Золото</small></span>
       </div>
     </section>
 
@@ -137,20 +133,13 @@
       <p class="eyebrow">Пожалуйста, ответьте до 13.12.2026</p>
       <h2>Подтверждение<br>присутствия</h2>
       <p class="lead">Для нас очень важно знать, сможете ли вы разделить с нами этот день.</p>
-     
-<div class="google-form-wrapper">
-  <iframe
-    src="https://docs.google.com/forms/d/e/1FAIpQLScKvDEYy60GwUHn81GOxc1WAf9_6d8RvpTT9q_YWiTVI4T0Wg/viewform?embedded=true"
-    width="100%"
-    height="1000"
-    frameborder="0"
-    marginheight="0"
-    marginwidth="0"
-    title="Подтверждение присутствия">
-    Загрузка…
-  </iframe>
-</div>
-
+      <div class="google-form-wrapper">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLScKvDEYy60GwUHn81GOxc1WAf9_6d8RvpTT9q_YWiTVI4T0Wg/viewform?embedded=true"
+          width="100%" height="1000" frameborder="0"
+          marginheight="0" marginwidth="0"
+          title="Подтверждение присутствия">Загрузка…</iframe>
+      </div>
       <p class="small-print">Ответ сохраняется в таблице организаторов. Вход в почту или аккаунт гостю не нужен.</p>
     </section>
   </main>
