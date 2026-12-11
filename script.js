@@ -38,7 +38,10 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
 }));
 
 // Плавное появление блоков при прокрутке (с уважением к настройке reduced motion).
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  window.matchMedia('(min-width: 761px)').matches
+) {
   document.documentElement.classList.add('js-motion');
   const revealTargets = document.querySelectorAll('main > .section:not(.hero), .polaroid, .venue-card, .paper-card, .calendar, #rsvp-form');
   revealTargets.forEach((element, index) => {
