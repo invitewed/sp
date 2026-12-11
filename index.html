@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#761b1d">
-  <meta name="description" content="Приглашение на нашу свадьбу">
+  <meta name="theme-color" content="#552b3b">
+  <meta name="description" content="Приглашение на свадьбу Прокопия и Санаайи — 19 декабря 2026">
   <title>Наша свадьба — 19 декабря 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style-additions.css">
-  <link rel="stylesheet" href="mobile-motion.css">
+  <link rel="stylesheet" href="site-fixes.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="На главную">P <span>&</span> S</a>
-    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
-    <nav class="nav">
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">☰</button>
+    <nav class="nav" id="primary-nav">
       <a href="#story">Наша история</a><a href="#schedule">Расписание</a>
       <a href="#location">Локация</a><a href="#rsvp">Подтверждение</a>
     </nav>
@@ -30,12 +30,10 @@
         <div class="cover-divider"><span></span><i>✧</i><span></span></div>
         <p class="cover-month">СУББОТА · ДЕКАБРЬ · 2026</p>
         <div class="cover-date-number">
-          <span class="cover-day">19</span>
-          <span class="cover-month-number">12</span>
+          <span class="cover-day">19</span><span class="cover-month-number">12</span>
         </div>
         <div class="cover-divider cover-divider-bottom"><span></span><i>♡</i><span></span></div>
-        <h2 class="cover-title">
-          Приглашаем вас разделить с нами
+        <h2 class="cover-title">Приглашаем вас разделить с нами
           <em>радость главного события</em>
           в нашей жизни
         </h2>
@@ -59,13 +57,13 @@
     <section class="welcome section" id="welcome">
       <h2>Дорогой<br>Гость!</h2>
       <p class="lead">Мы рады сообщить Вам, что состоится самое главное торжество в нашей жизни — день нашей свадьбы! Приглашаем Вас разделить с нами радость этого незабываемого дня в узком кругу родных и близких нам людей.</p>
-      <img class="welcome-photo" src="assets/couple-together.webp" alt="Пара вместе">
+      <img class="welcome-photo" src="assets/couple-together.webp" alt="Пара вместе" loading="lazy">
       <p class="script-note">Там, где поселилась любовь, расцветает радость.</p>
     </section>
 
     <section class="countdown section">
       <p class="eyebrow">До нашей свадьбы осталось</p>
-      <div class="count-grid" aria-live="polite">
+      <div class="count-grid" aria-live="off">
         <div><strong id="days">00</strong><span>дней</span></div>
         <div><strong id="hours">00</strong><span>часов</span></div>
         <div><strong id="minutes">00</strong><span>минут</span></div>
@@ -79,8 +77,8 @@
       <h2>История любви</h2>
       <p class="lead">Наша история началась со встречи, которая навсегда изменила привычный ход жизни. С каждым днём мы становились ближе, собирая вместе маленькие моменты и мечты. А теперь открываем новую главу нашей истории — уже как одна семья.</p>
       <div class="polaroids">
-        <figure class="polaroid tilt-left"><img src="assets/couple-kiss.webp" alt="Нежный момент пары"><figcaption>В твоих объятиях — весь мир.</figcaption></figure>
-        <figure class="polaroid tilt-right"><img src="assets/couple-portrait.webp" alt="Портрет пары"><figcaption>Вместе мы создаём своё счастье.</figcaption></figure>
+        <figure class="polaroid tilt-left"><img src="assets/couple-kiss.webp" alt="Нежный момент пары" loading="lazy"><figcaption>В твоих объятиях — весь мир.</figcaption></figure>
+        <figure class="polaroid tilt-right"><img src="assets/couple-portrait.webp" alt="Портрет пары" loading="lazy"><figcaption>Вместе мы создаём своё счастье.</figcaption></figure>
       </div>
     </section>
 
@@ -98,19 +96,17 @@
       <p class="eyebrow">Будем ждать вас</p>
       <h2>Локация</h2>
       <div class="venue-card">
-        <img class="venue-image" src="assets/venue-interior.webp" alt="Интерьер гостевого дома 7 weekends">
+        <img class="venue-image" src="assets/venue-interior.webp" alt="Интерьер гостевого дома 7 weekends" loading="lazy">
         <p class="event-time">17:00</p>
         <h3>Гостевой дом «7 weekends»</h3>
-        <a class="outline-button" href="https://go.2gis.com/mnAWo" target="_blank" rel="noopener">Открыть на карте ↗</a>
+        <a class="outline-button" href="https://go.2gis.com/mnAWo" target="_blank" rel="noopener noreferrer">Открыть на карте ↗</a>
       </div>
     </section>
 
     <section class="gift section">
       <p class="eyebrow">От всего сердца</p>
       <h2>Пожелания<br>по подаркам</h2>
-      <div class="paper-card">
-        Ваше присутствие в день нашей свадьбы — самый значимый подарок! Мы понимаем, что дарить необходимые бытовые товары для молодой семьи — это традиция, но нам будет сложно увезти их домой. Будем рады любой другой альтернативе в бумажном конверте.
-      </div>
+      <div class="paper-card">Ваше присутствие в день нашей свадьбы — самый значимый подарок! Мы понимаем, что дарить необходимые бытовые товары для молодой семьи — это традиция, но нам будет сложно увезти их домой. Будем рады любой другой альтернативе в бумажном конверте.</div>
     </section>
 
     <section class="note section">
@@ -134,20 +130,14 @@
       <h2>Подтверждение<br>присутствия</h2>
       <p class="lead">Для нас очень важно знать, сможете ли вы разделить с нами этот день.</p>
       <div class="google-form-wrapper">
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLScKvDEYy60GwUHn81GOxc1WAf9_6d8RvpTT9q_YWiTVI4T0Wg/viewform?embedded=true"
-          width="100%" height="1000" frameborder="0"
-          marginheight="0" marginwidth="0"
-          title="Подтверждение присутствия">Загрузка…</iframe>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScKvDEYy60GwUHn81GOxc1WAf9_6d8RvpTT9q_YWiTVI4T0Wg/viewform?embedded=true"
+          width="100%" height="1000" loading="lazy" title="Подтверждение присутствия">Загрузка…</iframe>
       </div>
       <p class="small-print">Ответ сохраняется в таблице организаторов. Вход в почту или аккаунт гостю не нужен.</p>
     </section>
   </main>
 
   <footer><span class="footer-monogram">P <i>&</i> S</span><p>С любовью и в ожидании встречи</p><small>19 · 12 · 2026</small></footer>
-    <script src="script.js"></script>
-  <script src="mobile-motion.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
-
-<script src="mobile-motion.js"></script>
