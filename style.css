@@ -1190,3 +1190,168 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .cover-scroll span { animation: none; }
 }
+
+
+/* Mobile-first typographic invitation cover — no portrait or emoji artwork. */
+.cover-date {
+  min-height: min(820px, calc(100svh - 72px));
+  min-height: min(820px, calc(100dvh - 72px));
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 5vw, 56px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(147, 91, 91, .24), transparent 56%),
+    linear-gradient(155deg, #5b2635 0%, #48202d 54%, #35151e 100%);
+  color: #f7f1e8;
+}
+.cover-date::before,
+.cover-date::after {
+  display: block;
+  width: min(86vw, 660px);
+  border-color: rgba(211, 189, 157, .16);
+  pointer-events: none;
+}
+.cover-date::after { width: min(72vw, 540px); }
+.cover-frame {
+  display: grid;
+  width: min(100%, 780px);
+  min-height: clamp(560px, 72svh, 680px);
+  min-height: clamp(560px, 72dvh, 680px);
+  place-items: center;
+  padding: clamp(30px, 7vw, 76px) clamp(20px, 6vw, 64px);
+  border: 1px solid rgba(211, 189, 157, .55);
+  background: linear-gradient(145deg, rgba(255,255,255,.025), rgba(0,0,0,.045));
+  box-shadow: 0 24px 80px rgba(20, 5, 10, .16);
+  text-align: center;
+}
+.cover-frame::before {
+  inset: 8px;
+  border-color: rgba(211, 189, 157, .2);
+}
+.cover-copy {
+  display: flex;
+  width: 100%;
+  max-width: 580px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  animation: cover-appear .9s var(--ease-out) both;
+}
+.cover-kicker {
+  margin: 0 0 clamp(30px, 6vh, 58px);
+  color: #d3bd9d;
+  font: 600 9px/1.5 var(--sans);
+  letter-spacing: 4px;
+}
+.cover-ornament {
+  display: flex;
+  width: min(190px, 54%);
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+.cover-ornament span {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #c9a981);
+}
+.cover-ornament span:last-child { transform: rotate(180deg); }
+.cover-ornament i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #d3bd9d;
+  transform: rotate(45deg);
+}
+.cover-month {
+  margin: 0 0 20px;
+  color: #d3bd9d;
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: 3px;
+}
+.cover-names {
+  margin: 0;
+  color: #f7f1e8;
+  font: 400 clamp(4.2rem, 9.2vw, 7.4rem)/.82 var(--serif);
+  letter-spacing: -.055em;
+}
+.cover-names i {
+  color: #c9a981;
+  font-weight: 400;
+}
+.cover-title {
+  margin: clamp(30px, 5vh, 48px) 0 0;
+  color: #f7f1e8;
+  font: 400 clamp(1.7rem, 4vw, 2.45rem)/1.08 var(--serif);
+}
+.cover-title em {
+  display: block;
+  margin-top: 7px;
+  color: #d3bd9d;
+  font-style: italic;
+}
+.cover-intro {
+  max-width: 330px;
+  margin: 17px auto 0;
+  color: rgba(247, 241, 232, .78);
+  font: 400 13px/1.7 var(--sans);
+}
+.cover-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: clamp(30px, 5vh, 46px);
+  padding: 13px 20px;
+  border: 1px solid rgba(211, 189, 157, .65);
+  color: #f7f1e8;
+  font: 600 9px/1.4 var(--sans);
+  letter-spacing: 1.8px;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.cover-scroll:hover {
+  transform: translateY(-2px);
+  background: #d3bd9d;
+  color: #35151e;
+}
+.cover-scroll span { color: #d3bd9d; font-size: 17px; }
+.cover-scroll:hover span { color: #35151e; }
+
+/* Remove emoji-like decorative glyphs that can render as colored emoji on phones. */
+.hero-spark { display: none; }
+.event-symbol { display: none; }
+.rings { font-size: 0; }
+.rings::before, .rings::after {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+.rings::after { margin-left: -7px; }
+
+@media (max-width: 760px) {
+  .cover-date {
+    min-height: calc(100svh - 62px);
+    min-height: calc(100dvh - 62px);
+    padding: 12px;
+  }
+  .cover-frame {
+    min-height: min(700px, calc(100svh - 86px));
+    min-height: min(700px, calc(100dvh - 86px));
+    padding: 34px 18px;
+  }
+  .cover-kicker { margin-bottom: clamp(25px, 6vh, 42px); font-size: 8px; letter-spacing: 3.2px; }
+  .cover-month { margin-bottom: 18px; font-size: 9px; letter-spacing: 2.4px; }
+  .cover-names { font-size: clamp(4rem, 16vw, 6.1rem); line-height: .86; }
+  .cover-title { margin-top: clamp(28px, 5vh, 40px); font-size: clamp(1.65rem, 7vw, 2.15rem); }
+  .cover-intro { max-width: 280px; margin-top: 15px; font-size: 12px; }
+  .cover-scroll { margin-top: clamp(28px, 5vh, 38px); padding: 13px 16px; font-size: 8px; }
+}
+@media (max-width: 360px) {
+  .cover-frame { padding-inline: 13px; }
+  .cover-names { font-size: 3.75rem; }
+  .cover-month { letter-spacing: 1.9px; }
+}
