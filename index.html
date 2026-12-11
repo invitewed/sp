@@ -137,17 +137,20 @@
       <p class="eyebrow">Пожалуйста, ответьте до 13.12.2026</p>
       <h2>Подтверждение<br>присутствия</h2>
       <p class="lead">Для нас очень важно знать, сможете ли вы разделить с нами этот день.</p>
-      <form id="rsvp-form">
-        <label>Ваше имя<input name="name" required maxlength="100" placeholder="Как к вам обращаться?"></label>
-        <label>Сможете ли вы прийти?
-          <select name="attendance" required><option value="">Выберите ответ</option><option>С радостью буду!</option><option>К сожалению, не смогу</option></select>
-        </label>
-        <label>Количество гостей<input name="guests" type="number" min="1" max="10" value="1" required></label>
-        <label>Пожелания или комментарий<textarea name="comment" rows="3" maxlength="1000" placeholder="По желанию"></textarea></label>
-        <input class="website-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="submit-button" type="submit">Отправить ответ <span>♡</span></button>
-        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-      </form>
+     
+<div class="google-form-wrapper">
+  <iframe
+    src="https://docs.google.com/forms/d/e/1FAIpQLScKvDEYy60GwUHn81GOxc1WAf9_6d8RvpTT9q_YWiTVI4T0Wg/viewform?embedded=true"
+    width="100%"
+    height="1000"
+    frameborder="0"
+    marginheight="0"
+    marginwidth="0"
+    title="Подтверждение присутствия">
+    Загрузка…
+  </iframe>
+</div>
+
       <p class="small-print">Ответ сохраняется в таблице организаторов. Вход в почту или аккаунт гостю не нужен.</p>
     </section>
   </main>
