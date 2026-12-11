@@ -1,28 +1,28 @@
-// Update the date/time and couple details in index.html to personalize the invitation.
+// Свадьба: 19 декабря 2026 года, часовой пояс +09:00.
 const weddingDate = new Date("2026-12-19T13:30:00+09:00");
 const pad = n => String(n).padStart(2, "0");
+
 function updateCountdown() {
   const diff = Math.max(0, weddingDate.getTime() - Date.now());
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor(diff / 3600000) % 24;
-  const minutes = Math.floor(diff / 60000) % 60;
-  const seconds = Math.floor(diff / 1000) % 60;
-  document.getElementById("days").textContent = pad(days);
-  document.getElementById("hours").textContent = pad(hours);
-  document.getElementById("minutes").textContent = pad(minutes);
-  document.getElementById("seconds").textContent = pad(seconds);
+  document.getElementById("days").textContent = pad(Math.floor(diff / 86400000));
+  document.getElementById("hours").textContent = pad(Math.floor(diff / 3600000) % 24);
+  document.getElementById("minutes").textContent = pad(Math.floor(diff / 60000) % 60);
+  document.getElementById("seconds").textContent = pad(Math.floor(diff / 1000) % 60);
 }
-updateCountdown(); setInterval(updateCountdown, 1000);
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
+// Календарь на декабрь 2026 года (неделя начинается с понедельника).
 const grid = document.getElementById("days-grid");
-// December 2026 begins on Tuesday; Monday-first calendar.
-for (let blank = 0; blank < 1; blank++) {
-  const spacer = document.createElement("span"); grid.appendChild(spacer);
-}
+grid.appendChild(document.createElement("span"));
 for (let day = 1; day <= 31; day++) {
   const cell = document.createElement("button");
-  cell.type = "button"; cell.textContent = day;
-  if (day === 19) { cell.className = "wedding-day"; cell.setAttribute("aria-label", "День свадьбы, 19 декабря"); }
+  cell.type = "button";
+  cell.textContent = day;
+  if (day === 19) {
+    cell.className = "wedding-day";
+    cell.setAttribute("aria-label", "День свадьбы, 19 декабря");
+  }
   grid.appendChild(cell);
 }
 
@@ -32,19 +32,62 @@ menuButton.addEventListener("click", () => {
   const opened = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(opened));
 });
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  nav.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false");
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
 }));
 
-document.getElementById("rsvp-form").addEventListener("submit", event => {
+// После публикации Google Apps Script вставьте сюда URL веб-приложения (/exec).
+// Пример: https://script.google.com/macros/s/ВАШ_ID/exec
+const RSVP_ENDPOINT = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const form = document.getElementById("rsvp-form");
+const formMessage = document.getElementById("form-message");
+const submitButton = form.querySelector("button[type='submit']");
+
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-  const subject = encodeURIComponent("Ответ на свадебное приглашение");
-  const body = encodeURIComponent(
-    `Имя: ${data.name}\nОтвет: ${data.attendance}\nКоличество гостей: ${data.guests}\nКомментарий: ${data.comment || "—"}`
-  );
-  // Replace this address with the couple's email to receive RSVP responses.
-  const recipient = "pav.prokopii@gmail.com"; // Укажите здесь свою почту, куда должны приходить ответы.
+  if (!form.reportValidity()) return;
+
+  const formData = new FormData(form);
+  // Honeypot: тихо отбрасываем автоматические спам-отправки.
+  if (formData.get("website")) return;
+
+  if (!RSVP_ENDPOINT.startsWith("https://script.google.com/macros/s/") || !RSVP_ENDPOINT.endsWith("/exec")) {
+    formMessage.textContent = "Форма ещё не подключена. Организаторам нужно завершить настройку приёма ответов.";
+    formMessage.classList.add("is-error");
+    return;
   }
-  window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+  const payload = {
+    name: String(formData.get("name") || "").trim(),
+    attendance: String(formData.get("attendance") || ""),
+    guests: Number(formData.get("guests") || 1),
+    comment: String(formData.get("comment") || "").trim(),
+    submittedAt: new Date().toISOString()
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Отправляем…";
+  formMessage.textContent = "";
+  formMessage.classList.remove("is-error", "is-success");
+
+  try {
+    // Google Apps Script принимает текстовый POST; no-cors не требует входа гостя.
+    await fetch(RSVP_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    form.reset();
+    formMessage.textContent = "Спасибо! Ваш ответ отправлен.";
+    formMessage.classList.add("is-success");
+  } catch (error) {
+    formMessage.textContent = "Не удалось отправить ответ. Проверьте подключение к интернету и попробуйте ещё раз.";
+    formMessage.classList.add("is-error");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'Отправить ответ <span>♡</span>';
+  }
 });
