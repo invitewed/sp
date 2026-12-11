@@ -202,3 +202,32 @@ html {
     transform: none !important;
   }
 }
+
+/* Исправление положения кружочков таймлайна */
+@media (max-width: 760px) {
+  .timeline > .event:nth-child(1)::after,
+  .timeline > .event:nth-child(3)::after {
+    right: -15.5px;
+    left: auto;
+    transform: none;
+    z-index: 2;
+  }
+
+  .timeline > .event:nth-child(2)::after {
+    left: -15.5px;
+    right: auto;
+    transform: none;
+    z-index: 2;
+  }
+}
+
+@media (max-width: 360px) {
+  .timeline > .event:nth-child(1)::after,
+  .timeline > .event:nth-child(3)::after {
+    right: -12px;
+  }
+
+  .timeline > .event:nth-child(2)::after {
+    left: -12px;
+  }
+}
