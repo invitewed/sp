@@ -91,3 +91,24 @@ form.addEventListener("submit", async event => {
     submitButton.innerHTML = 'Отправить ответ <span>♡</span>';
   }
 });
+
+// Плавное появление блоков при прокрутке (с уважением к настройке reduced motion).
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js-motion');
+  const revealTargets = document.querySelectorAll('main > .section:not(.hero), .polaroid, .venue-card, .paper-card, .calendar, #rsvp-form');
+  revealTargets.forEach((element, index) => {
+    element.classList.add('reveal');
+    if (element.matches('.polaroid, .venue-card, .calendar')) element.classList.add('reveal-zoom');
+    element.style.transitionDelay = `${Math.min(index % 3, 2) * 90}ms`;
+  });
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  revealTargets.forEach(element => revealObserver.observe(element));
+}

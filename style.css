@@ -266,3 +266,84 @@ footer p { font-style: italic; }
   .date-big { font-size: clamp(118px, 33vw, 135px); }
   .date-invite { font-size: 9px; }
 }
+
+/* Motion layer: original animations inspired by the reference builder's
+   reveal, zoom and slide-in controls; no third-party template assets used. */
+.hero { isolation: isolate; }
+.hero-spark {
+  position: absolute;
+  z-index: -1;
+  color: rgba(232, 209, 178, .72);
+  pointer-events: none;
+  animation: sparkle-drift 7s ease-in-out infinite;
+}
+.hero-spark-one { top: 18%; left: 13%; font-size: 34px; }
+.hero-spark-two { top: 58%; right: 12%; font-size: 21px; animation-delay: -3s; }
+@keyframes sparkle-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: .35; }
+  50% { transform: translate3d(8px, -18px, 0) rotate(35deg); opacity: .95; }
+}
+.hero-kicker, .hero-date, .hero h1, .hero-copy, .hero-photo-wrap, .scroll-cue {
+  animation: intro-rise .9s both cubic-bezier(.2,.7,.2,1);
+}
+.hero-date { animation-delay: .12s; }
+.hero h1 { animation-delay: .22s; }
+.hero-copy { animation-delay: .34s; }
+.hero-photo-wrap { animation-delay: .46s; }
+.scroll-cue { animation-delay: .62s; }
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1);
+}
+.js-motion .reveal.is-visible { opacity: 1; transform: translateY(0); }
+.js-motion .reveal-zoom { transform: translateY(18px) scale(.96); }
+.js-motion .reveal-zoom.is-visible { transform: translateY(0) scale(1); }
+.polaroid { transition: transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .7s ease; }
+.polaroid:hover { transform: translateY(-9px) rotate(0deg); box-shadow: 0 22px 42px #3a11112b; }
+.date-big, .date-month { animation: date-soft-appear 1.1s both; }
+.date-month { animation-delay: .15s; }
+.date-bottom { animation-delay: .3s; }
+@keyframes date-soft-appear {
+  from { opacity: 0; filter: blur(7px); transform: translateY(18px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+.timeline:before { transform-origin: top; }
+.js-motion .timeline:before { transform: scaleY(0); transition: transform 1.5s ease .2s; }
+.js-motion .schedule.is-visible .timeline:before { transform: scaleY(1); }
+.event { transition: transform .65s ease, opacity .65s ease; }
+.js-motion .event { opacity: 0; transform: translateY(22px); }
+.js-motion .schedule.is-visible .event { opacity: 1; transform: translateY(0); }
+.js-motion .schedule.is-visible .event:nth-child(2) { transition-delay: .18s; }
+.js-motion .schedule.is-visible .event:nth-child(3) { transition-delay: .36s; }
+.palette-section { background: var(--cream); color: var(--ink); }
+.palette-section .eyebrow { color: #9a6560; }
+.palette-swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; max-width: 720px; margin: 38px auto 0; }
+.palette-swatches span { display: grid; place-items: end center; width: clamp(88px, 14vw, 118px); height: clamp(110px, 17vw, 145px); padding: 9px 5px; border-radius: 60px 60px 8px 8px; background: var(--swatch); box-shadow: 0 9px 22px #4e1b1b18; }
+.palette-swatches small { color: #fffaf3; font: 9px Manrope, sans-serif; letter-spacing: .3px; text-shadow: 0 1px 5px #0006; }
+.palette-swatches span:nth-child(3) small { color: #6a4540; text-shadow: none; }
+.submit-button { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.submit-button:hover { transform: translateY(-2px); box-shadow: 0 9px 22px #761b1d28; background: #8b2527; }
+.submit-button:active { transform: translateY(0) scale(.99); }
+
+@media (max-width: 760px) {
+  .hero-spark-one { left: 7%; top: 14%; }
+  .hero-spark-two { right: 7%; top: 56%; }
+  .palette-swatches { gap: 8px; }
+  .palette-swatches span { width: 58px; height: 94px; }
+  .palette-swatches small { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js-motion .reveal, .js-motion .event { opacity: 1; transform: none; }
+  .js-motion .timeline:before { transform: none; }
+}
+.js-motion .date-section .date-month,
+.js-motion .date-section .date-big { opacity: 0; filter: blur(7px); transform: translateY(18px); transition: opacity 1s ease, filter 1s ease, transform 1s ease; animation: none; }
+.js-motion .date-section.is-visible .date-month,
+.js-motion .date-section.is-visible .date-big { opacity: 1; filter: blur(0); transform: translateY(0); }
+.js-motion .date-section.is-visible .date-bottom { transition-delay: .22s; }
