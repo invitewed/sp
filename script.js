@@ -44,8 +44,8 @@ document.getElementById("rsvp-form").addEventListener("submit", event => {
     `Имя: ${data.name}\nОтвет: ${data.attendance}\nКоличество гостей: ${data.guests}\nКомментарий: ${data.comment || "—"}`
   );
   // Replace this address with the couple's email to receive RSVP responses.
-  const recipient = "YOUR_EMAIL@example.com"; // Укажите здесь свою почту, куда должны приходить ответы.
-  if (recipient === "YOUR_EMAIL@example.com") {
+  const recipient = "pav.prokopii@gmail.com"; // Укажите здесь свою почту, куда должны приходить ответы.
+  if (recipient === "pav.prokopii@gmail.com") {
     document.getElementById("form-message").textContent =
       "Спасибо! Для приёма ответов укажите ваш email в файле script.js (переменная recipient).";
     return;
