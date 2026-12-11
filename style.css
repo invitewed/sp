@@ -144,7 +144,7 @@ button, input, select, textarea { font: inherit; }
   line-height: 1.55;
 }
 
-/* Opening invitation cover */
+@keyframes cover-appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }\n\n/* Opening invitation cover */
 .cover-date {
   position: relative;
   display: grid;
@@ -389,8 +389,8 @@ button, input, select, textarea { font: inherit; }
   font-size: 21px;
   font-style: italic;
 }
-.tilt-left { transform: rotate(-6deg); }
-.tilt-right { margin-top: 72px; transform: rotate(5deg); }
+.tilt-left { --polaroid-tilt: -6deg; transform: rotate(-6deg); }
+.tilt-right { --polaroid-tilt: 5deg; margin-top: 72px; transform: rotate(5deg); }
 @media (hover: hover) {
   .polaroid:hover {
     transform: translateY(-7px) rotate(0);
@@ -617,6 +617,8 @@ footer p { font-style: italic; }
   transition: opacity .65s ease var(--reveal-delay, 0ms), transform .65s var(--ease-out) var(--reveal-delay, 0ms);
 }
 .reveal-on-scroll.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.polaroid.reveal-on-scroll { transform: translate3d(0, 18px, 0) rotate(var(--polaroid-tilt, 0deg)); }
+.polaroid.reveal-on-scroll.is-visible { transform: rotate(var(--polaroid-tilt, 0deg)); }
 .js-motion .event { opacity: 0; transform: translateY(24px); }
 .js-motion .schedule.is-visible .event { opacity: 1; transform: translateY(0); }
 .js-motion .schedule.is-visible .event:nth-child(2) { transition-delay: .18s; }
