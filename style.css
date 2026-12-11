@@ -637,9 +637,9 @@ footer p { font-style: italic; }
 @media (max-width: 760px) {
   :root { --section-space: 76px; }
   .topbar { min-height: 58px; gap: 10px; padding: 8px 15px; }
-  .menu-toggle { display: inline-grid; flex: 0 0 40px; place-items: center; order: 0; }
+  .menu-toggle { display: inline-grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; order: 0; }
   .brand { order: 1; margin-right: auto; font-size: 20px; }
-  .calendar-link { order: 2; min-height: 40px; padding: 9px 12px; font-size: 9px; }
+  .calendar-link { order: 2; min-height: 44px; padding: 9px 12px; font-size: 9px; }
   .nav {
     position: absolute;
     top: 100%;
@@ -654,7 +654,7 @@ footer p { font-style: italic; }
     text-align: center;
   }
   .nav.open { display: flex; flex-direction: column; }
-  .nav a { padding: 13px 10px; font-size: 11px; }
+  .nav a { min-height: 44px; padding: 14px 10px; font-size: 11px; }
   .cover-date { min-height: calc(100svh - 58px); padding: 15px 12px; }
   .cover-frame { min-height: 0; padding: clamp(28px, 5vh, 42px) 15px; }
   .cover-overline { margin-bottom: 18px; font-size: 8px; letter-spacing: 3px; }
