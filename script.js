@@ -45,10 +45,6 @@ document.getElementById("rsvp-form").addEventListener("submit", event => {
   );
   // Replace this address with the couple's email to receive RSVP responses.
   const recipient = "pav.prokopii@gmail.com"; // Укажите здесь свою почту, куда должны приходить ответы.
-  if (recipient === "pav.prokopii@gmail.com") {
-    document.getElementById("form-message").textContent =
-      "";
-    return;
   }
   window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
 });
