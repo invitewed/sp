@@ -3,87 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f0e8">
-  <meta name="description" content="Приглашение на бракосочетание Санаайы и Прокопия — 19 декабря 2026 года.">
-  <title>Санаайа & Прокопий — 19 декабря 2026</title>
+  <meta name="theme-color" content="#761b1d">
+  <meta name="description" content="Приглашение на нашу свадьбу">
+  <title>Наша свадьба — 19 декабря 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="На главную">P <span>&</span> S</a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#story">Наша история</a><a href="#schedule">Расписание</a>
+      <a href="#location">Локация</a><a href="#rsvp">Подтверждение</a>
+    </nav>
+    <a class="calendar-link" href="wedding.ics" download>Добавить в календарь</a>
+  </header>
 
   <main>
-    <section class="hero" id="home">
-      <p class="eyebrow reveal">ПРИГЛАШЕНИЕ НА БРАКОСОЧЕТАНИЕ</p>
-      <h1 class="names reveal">Санаайа <span>&</span><br>Прокопий</h1>
-      <div class="fine-line reveal"></div>
-      <p class="hero-date reveal">19 декабря 2026</p>
-      <p class="hero-note reveal">С любовью приглашаем вас разделить<br>с нами один из самых важных дней</p>
-      <a class="scroll-cue" href="#invitation" aria-label="Прокрутить вниз"><span></span></a>
+    <section class="hero section" id="home">
+      <div class="hero-kicker">С любовью приглашаем вас</div>
+      <div class="hero-rule"></div>
+      <p class="eyebrow">19 · 12 · 2026</p>
+      <h1>Прокопий <i>&</i><br>Санаайа</h1>
+      <p class="hero-copy">Будем счастливы разделить с вами<br>самый важный день нашей жизни</p>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="assets/couple-portrait.webp" alt="Фотография жениха и невесты">
+        <span class="photo-caption">Наша история начинается здесь</span>
+      </div>
+      <a class="scroll-cue" href="#welcome">Листайте ниже <span>↓</span></a>
     </section>
 
-    <section class="invitation section" id="invitation">
-      <p class="eyebrow">ДОРОГИЕ РОДНЫЕ И ДРУЗЬЯ</p>
-      <h2>Будем счастливы<br><em>видеть вас рядом</em></h2>
-      <p class="body-copy">В нашей жизни наступает особенный момент, и нам очень хочется разделить эту радость с вами. Будем ждать вас на нашем бракосочетании!</p>
-      <div class="date-card">
-        <span class="date-small">СУББОТА</span>
-        <span class="date-number">19</span>
-        <span class="date-month">ДЕКАБРЯ · 2026</span>
-        <span class="date-time">13:00</span>
+    <section class="welcome section" id="welcome">
+      <p class="eyebrow">Дорогие родные и близкие</p>
+      <h2>Вы приглашены<br>на нашу свадьбу</h2>
+      <p class="lead">Мы рады сообщить, что состоится самое главное торжество в нашей жизни — день нашей свадьбы! Приглашаем вас разделить с нами радость этого незабываемого дня в кругу родных и близких нам людей.</p>
+      <img class="welcome-photo" src="assets/couple-together.webp" alt="Пара вместе">
+      <p class="script-note">Там, где поселилась любовь, расцветает радость.</p>
+    </section>
+
+    <section class="countdown section">
+      <p class="eyebrow">До нашей свадьбы осталось</p>
+      <div class="count-grid" aria-live="polite">
+        <div><strong id="days">00</strong><span>дней</span></div>
+        <div><strong id="hours">00</strong><span>часов</span></div>
+        <div><strong id="minutes">00</strong><span>минут</span></div>
+        <div><strong id="seconds">00</strong><span>секунд</span></div>
+      </div>
+      <p class="count-caption">С нетерпением ждём встречи с вами</p>
+    </section>
+
+    <section class="story section" id="story">
+      <p class="eyebrow">Глава за главой</p>
+      <h2>История любви</h2>
+      <p class="lead">Наша история началась со встречи, которая навсегда изменила привычный ход жизни. С каждым днём мы становились ближе, собирая вместе маленькие моменты и мечты. А теперь открываем новую главу нашей истории — уже как одна семья.</p>
+      <div class="polaroids">
+        <figure class="polaroid tilt-left"><img src="assets/couple-kiss.webp" alt="Нежный момент пары"><figcaption>В твоих объятиях — весь мир.</figcaption></figure>
+        <figure class="polaroid tilt-right"><img src="assets/couple-portrait.webp" alt="Портрет пары"><figcaption>Вместе мы создаём своё счастье.</figcaption></figure>
       </div>
     </section>
 
-    <section class="countdown-section section">
-      <p class="eyebrow">ДО НАШЕГО ДНЯ ОСТАЛОСЬ</p>
-      <div class="countdown" aria-live="off">
-        <div><strong id="days">—</strong><span>дней</span></div>
-        <div><strong id="hours">—</strong><span>часов</span></div>
-        <div><strong id="minutes">—</strong><span>минут</span></div>
-        <div><strong id="seconds">—</strong><span>секунд</span></div>
+    <section class="date-section section">
+      <div class="date-big">19</div>
+      <div class="date-info"><span>ДЕКАБРЬ</span><em>2026</em><p>Приглашаем вас разделить<br>с нами радость главного<br>события в нашей жизни</p></div>
+      <div class="date-big date-bottom">12</div>
+    </section>
+
+    <section class="schedule section" id="schedule">
+      <p class="eyebrow">Проведём этот день вместе</p>
+      <h2>Свадебное расписание</h2>
+      <div class="timeline">
+        <article class="event event-left"><span class="event-time">13:30</span><h3>Торжественная регистрация</h3><p>Начало нашей семейной истории</p><span class="event-symbol">♡</span></article>
+        <article class="event event-right"><span class="event-time">17:00</span><h3>Праздничный банкет</h3><p>Вкусная еда, тёплые слова и танцы до вечера</p><span class="event-symbol">✧</span></article>
+        <article class="event event-left"><span class="event-time">23:00</span><h3>Окончание праздничного дня</h3><p>Пусть этот день останется в памяти навсегда</p><span class="event-symbol">❀</span></article>
       </div>
     </section>
 
-    <section class="location section">
-      <p class="eyebrow">МЕСТО ВСТРЕЧИ</p>
-      <h2>Будем ждать<br><em>вас здесь</em></h2>
-      <div class="location-card">
-        <p class="location-city">ЯКУТСК</p>
-        <h3>ул. Кирова, 5</h3>
-        <p class="location-time">19 декабря · начало в 13:00</p>
-        <a class="outline-button" href="https://2gis.ru/yakutsk/geo/7037510072928772" target="_blank" rel="noopener noreferrer">Открыть на карте <span>↗</span></a>
+    <section class="location section" id="location">
+      <p class="eyebrow">Будем ждать вас</p>
+      <h2>Локация</h2>
+      <div class="venue-card">
+        <div class="venue-image" role="img" aria-label="Интерьер банкетного зала"></div>
+        <p class="event-time">17:00</p>
+        <h3>Гостевой дом «7 weekends»</h3>
+        <p>Золотой проезд, 21</p>
+        <a class="outline-button" href="https://www.google.com/maps/search/?api=1&query=Золотой+проезд+21" target="_blank" rel="noopener">Открыть на карте ↗</a>
       </div>
     </section>
 
-    <section class="rsvp section">
-      <p class="eyebrow">ВАШ ОТВЕТ</p>
-      <h2>Вы будете<br><em>с нами?</em></h2>
-      <p class="body-copy">Пожалуйста, дайте нам знать, сможете ли вы разделить этот день вместе с нами.</p>
-      <form id="rsvpForm" class="rsvp-form">
-        <label for="guestName">Ваше имя</label>
-        <input id="guestName" name="guestName" type="text" placeholder="Как к вам обращаться?" required>
-        <label for="attendance">Сможете присутствовать?</label>
-        <select id="attendance" name="attendance" required>
-          <option value="" selected disabled>Выберите ответ</option>
-          <option value="С радостью буду!">Да, с радостью буду!</option>
-          <option value="К сожалению, не смогу прийти">К сожалению, не смогу прийти</option>
-        </select>
-        <button class="solid-button" type="submit">Отправить ответ <span>→</span></button>
-        <p class="form-hint">Откроется приложение электронной почты с готовым ответом.</p>
-        <p class="form-status" id="formStatus" role="status"></p>
+    <section class="gift section">
+      <p class="eyebrow">От всего сердца</p>
+      <h2>Пожелания<br>по подаркам</h2>
+      <div class="paper-card">
+        Ваше присутствие в день нашей свадьбы — самый значимый подарок! Мы понимаем, что дарить необходимые бытовые товары для молодой семьи — это традиция, но нам будет сложно увезти их домой. Будем рады любой другой альтернативе в бумажном конверте.
+      </div>
+    </section>
+
+    <section class="note section">
+      <p class="eyebrow">Небольшая просьба</p>
+      <div class="rings">◎</div>
+      <p>Будем благодарны, если вы воздержитесь от криков «Горько!» на празднике, ведь поцелуй — это знак выражения чувств, он не может быть по заказу.</p>
+    </section>
+
+    <section class="calendar-section section">
+      <p class="eyebrow">Отметьте этот день</p>
+      <h2>Декабрь 2026</h2>
+      <div class="calendar" id="calendar">
+        <div class="weekdays"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+        <div class="days-grid" id="days-grid"></div>
+      </div>
+      <p class="calendar-hint">19 декабря — тот самый день. Вы приглашены!</p>
+    </section>
+
+    <section class="rsvp section" id="rsvp">
+      <p class="eyebrow">Пожалуйста, ответьте до 13.12.2026</p>
+      <h2>Подтверждение<br>присутствия</h2>
+      <p class="lead">Для нас очень важно знать, сможете ли вы разделить с нами этот день.</p>
+      <form id="rsvp-form">
+        <label>Ваше имя<input name="name" required placeholder="Как к вам обращаться?"></label>
+        <label>Сможете ли вы прийти?
+          <select name="attendance" required><option value="">Выберите ответ</option><option>С радостью буду!</option><option>К сожалению, не смогу</option></select>
+        </label>
+        <label>Количество гостей<input name="guests" type="number" min="1" max="10" value="1"></label>
+        <label>Пожелания или комментарий<textarea name="comment" rows="3" placeholder="По желанию"></textarea></label>
+        <button class="submit-button" type="submit">Отправить ответ <span>♡</span></button>
+        <p class="form-message" id="form-message" role="status"></p>
       </form>
+      <p class="small-print">Форма сейчас демонстрационная: ответ можно отправить через почтовое приложение после настройки адреса в script.js.</p>
     </section>
-
-    <footer class="footer">
-      <p class="footer-names">Санаайа <span>&</span> Прокопий</p>
-      <p class="footer-date">19 · 12 · 2026</p>
-      <p class="footer-thanks">С любовью будем ждать вас!</p>
-    </footer>
   </main>
 
-  <audio id="backgroundMusic" loop preload="none">
-    <source src="assets/music.mp3" type="audio/mpeg">
-  </audio>
+  <footer><span class="footer-monogram">P <i>&</i> S</span><p>С любовью и в ожидании встречи</p><small>19 · 12 · 2026</small></footer>
   <script src="script.js"></script>
 </body>
 </html>

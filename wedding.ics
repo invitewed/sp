@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Invitation//RU
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wedding-20261219@example.com
+DTSTAMP:20261201T000000Z
+DTSTART:20261219T043000Z
+DTEND:20261219T140000Z
+SUMMARY:Свадьба Прокопия и Санаайи
+LOCATION:Гостевой дом 7 weekends\, Золотой проезд\, 21
+DESCRIPTION:Будем рады видеть вас на нашей свадьбе!
+END:VEVENT
+END:VCALENDAR
