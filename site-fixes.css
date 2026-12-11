@@ -133,6 +133,7 @@ html {
   }
 
   .timeline > .event::after {
+    box-sizing: border-box;
     top: 25px;
     right: -18px;
     left: auto;
