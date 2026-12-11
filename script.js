@@ -37,61 +37,6 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
   menuButton.setAttribute("aria-expanded", "false");
 }));
 
-// После публикации Google Apps Script вставьте сюда URL веб-приложения (/exec).
-// Пример: https://script.google.com/macros/s/ВАШ_ID/exec
-const RSVP_ENDPOINT = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-
-const form = document.getElementById("rsvp-form");
-const formMessage = document.getElementById("form-message");
-const submitButton = form.querySelector("button[type='submit']");
-
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-
-  const formData = new FormData(form);
-  // Honeypot: тихо отбрасываем автоматические спам-отправки.
-  if (formData.get("website")) return;
-
-  if (!RSVP_ENDPOINT.startsWith("https://script.google.com/macros/s/") || !RSVP_ENDPOINT.endsWith("/exec")) {
-    formMessage.textContent = "Форма ещё не подключена. Организаторам нужно завершить настройку приёма ответов.";
-    formMessage.classList.add("is-error");
-    return;
-  }
-
-  const payload = {
-    name: String(formData.get("name") || "").trim(),
-    attendance: String(formData.get("attendance") || ""),
-    guests: Number(formData.get("guests") || 1),
-    comment: String(formData.get("comment") || "").trim(),
-    submittedAt: new Date().toISOString()
-  };
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Отправляем…";
-  formMessage.textContent = "";
-  formMessage.classList.remove("is-error", "is-success");
-
-  try {
-    // Google Apps Script принимает текстовый POST; no-cors не требует входа гостя.
-    await fetch(RSVP_ENDPOINT, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-    form.reset();
-    formMessage.textContent = "Спасибо! Ваш ответ отправлен.";
-    formMessage.classList.add("is-success");
-  } catch (error) {
-    formMessage.textContent = "Не удалось отправить ответ. Проверьте подключение к интернету и попробуйте ещё раз.";
-    formMessage.classList.add("is-error");
-  } finally {
-    submitButton.disabled = false;
-    submitButton.innerHTML = 'Отправить ответ <span>♡</span>';
-  }
-});
-
 // Плавное появление блоков при прокрутке (с уважением к настройке reduced motion).
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('js-motion');
