@@ -392,3 +392,145 @@ footer p { font-style: italic; }
   outline-offset: 3px;
   z-index: 1;
 }
+
+
+/* Элегантная золотая свадебная временная линия */
+.schedule {
+  background:
+    radial-gradient(ellipse at center, rgba(213,183,142,.07), transparent 65%),
+    var(--burgundy);
+}
+
+.timeline {
+  max-width: 720px;
+  margin: 65px auto 0;
+  position: relative;
+  padding: 10px 0;
+}
+
+/* Золотая центральная линия */
+.timeline::before {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #d5b78e 8%,
+    #e8c99e 50%,
+    #d5b78e 92%,
+    transparent
+  );
+  width: 2px;
+}
+
+/* Карточки событий */
+.event {
+  background: rgba(255, 244, 232, .045);
+  border: 1px solid rgba(213, 183, 142, .25);
+  border-radius: 4px;
+  padding: 22px 30px 25px;
+  margin-bottom: 30px;
+  transition:
+    opacity .8s ease,
+    transform .8s cubic-bezier(.2,.7,.2,1),
+    border-color .4s ease;
+}
+
+/* Золотистые точки */
+.event::after {
+  width: 14px;
+  height: 14px;
+  top: 28px;
+  border: 2px solid #f0d5aa;
+  background: #d5b78e;
+  box-shadow:
+    0 0 0 5px rgba(213,183,142,.12),
+    0 0 18px rgba(213,183,142,.65);
+  transition: transform .6s ease, box-shadow .6s ease;
+}
+
+.event-left::after {
+  right: -8px;
+}
+
+.event-right::after {
+  left: -8px;
+}
+
+.event-time {
+  display: inline-block;
+  font-size: 32px;
+  color: #e8c99e;
+  letter-spacing: 2px;
+}
+
+.event h3 {
+  font-size: 26px;
+  margin: 7px 0;
+}
+
+.event p {
+  line-height: 1.6;
+}
+
+.event-symbol {
+  color: #e8c99e;
+}
+
+/* Последовательное появление точек и событий */
+.js-motion .event {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.js-motion .schedule.is-visible .event {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-motion .schedule.is-visible .event::after {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 7px rgba(213,183,142,.13),
+              0 0 22px rgba(213,183,142,.8);
+}
+
+.js-motion .schedule.is-visible .event:nth-child(2) {
+  transition-delay: .35s;
+}
+
+.js-motion .schedule.is-visible .event:nth-child(3) {
+  transition-delay: .7s;
+}
+
+/* Мобильная версия */
+@media (max-width: 760px) {
+  .timeline {
+    padding-left: 0;
+    margin-top: 45px;
+  }
+
+  .timeline::before {
+    left: 12px;
+  }
+
+  .event,
+  .event-right {
+    width: 100%;
+    margin: 0 0 25px;
+    padding: 20px 18px 22px 40px;
+    text-align: left;
+  }
+
+  .event::after,
+  .event-left::after,
+  .event-right::after {
+    left: 5px;
+    right: auto;
+  }
+
+  .event-time {
+    font-size: 29px;
+  }
+
+  .event h3 {
+    font-size: 23px;
+  }
+}
