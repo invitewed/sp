@@ -1355,3 +1355,157 @@ footer {
   .cover-names { font-size: 3.75rem; }
   .cover-month { letter-spacing: 1.9px; }
 }
+
+
+/* Final mobile-first envelope cover and spacing refinements. */
+:root { --browser-chrome: #5b1728; }
+html, body { background-color: #5b1728; }
+.cover-date {
+  min-height: min(820px, calc(100svh - 72px));
+  min-height: min(820px, calc(100dvh - 72px));
+  padding: clamp(18px, 5vw, 52px);
+  background: #5b1728;
+  color: #f7f1e8;
+}
+.cover-date::before, .cover-date::after { display: none; }
+.cover-frame {
+  position: relative;
+  display: flex;
+  width: min(100%, 650px);
+  min-height: clamp(570px, 72svh, 680px);
+  min-height: clamp(570px, 72dvh, 680px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 38px clamp(22px, 6vw, 56px);
+  overflow: hidden;
+  border: 0;
+  background: #f7f1e8;
+  box-shadow: 0 28px 80px rgba(20, 5, 10, .25);
+  color: #5b1728;
+  text-align: center;
+}
+.cover-frame::before { inset: 9px; border: 1px solid rgba(91, 23, 40, .22); }
+.envelope-art {
+  position: relative;
+  width: min(100%, 340px);
+  height: clamp(150px, 38vw, 220px);
+  flex: 0 0 auto;
+  filter: drop-shadow(0 13px 15px rgba(53, 21, 30, .13));
+}
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e7d8c8;
+}
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #d8c4ad;
+  clip-path: polygon(0 35%, 50% 78%, 100% 35%, 100% 100%, 0 100%);
+}
+.envelope-flap {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 100%;
+  background: #eee3d5;
+  clip-path: polygon(0 0, 100% 0, 50% 68%);
+}
+.envelope-seal {
+  position: absolute;
+  z-index: 2;
+  top: 52%;
+  left: 50%;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  background: #5b1728;
+  box-shadow: 0 3px 12px rgba(53,21,30,.2);
+  color: #f7f1e8;
+  font: 500 15px/1 var(--serif);
+  letter-spacing: 1px;
+  transform: translate(-50%, -50%);
+}
+.envelope-seal span { color: #c9a981; }
+.cover-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  animation: cover-appear .8s var(--ease-out) both;
+}
+.cover-kicker {
+  margin: 0 0 17px;
+  color: #92745f;
+  font: 600 8px/1.5 var(--sans);
+  letter-spacing: 2.5px;
+}
+.cover-names {
+  margin: 0;
+  color: #5b1728;
+  font: 400 clamp(3.5rem, 8vw, 5.3rem)/.84 var(--serif);
+  letter-spacing: -.05em;
+}
+.cover-names i { color: #b89a70; font-weight: 400; }
+.cover-month {
+  margin: 17px 0 0;
+  color: #8d6e5f;
+  font: 600 9px/1.5 var(--sans);
+  letter-spacing: 2.6px;
+}
+.cover-scroll {
+  display: inline-flex;
+  min-width: 154px;
+  min-height: 46px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 12px 20px;
+  border: 1px solid #5b1728;
+  background: #5b1728;
+  color: #f7f1e8;
+  font: 600 9px/1.3 var(--sans);
+  letter-spacing: 2px;
+}
+.cover-scroll span { color: #d3bd9d; font-size: 15px; }
+.cover-scroll:hover { background: #35151e; color: #fffaf3; }
+
+/* Tighten the transition from venue/map to the gift note. */
+.location { padding-bottom: clamp(34px, 5vw, 64px); }
+.gift { padding-top: clamp(34px, 5vw, 64px); }
+@media (max-width: 760px) {
+  .cover-date {
+    min-height: calc(100svh - 62px);
+    min-height: calc(100dvh - 62px);
+    padding: 13px;
+  }
+  .cover-frame {
+    min-height: min(680px, calc(100svh - 88px));
+    min-height: min(680px, calc(100dvh - 88px));
+    gap: 22px;
+    padding: 34px 20px;
+  }
+  .envelope-art { width: min(88%, 300px); height: clamp(145px, 43vw, 190px); }
+  .envelope-seal { width: 48px; height: 48px; font-size: 14px; }
+  .cover-kicker { margin-bottom: 14px; font-size: 8px; letter-spacing: 2px; }
+  .cover-names { font-size: clamp(3.5rem, 15vw, 5rem); }
+  .cover-month { margin-top: 14px; font-size: 8px; letter-spacing: 2px; }
+  .cover-scroll { margin-top: 22px; }
+  .location { padding-bottom: 28px; }
+  .gift { padding-top: 28px; }
+}
+@media (max-width: 360px) {
+  .cover-frame { padding-inline: 15px; }
+  .envelope-art { width: 86%; height: 140px; }
+  .cover-names { font-size: 3.25rem; }
+}
