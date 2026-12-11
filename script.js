@@ -47,7 +47,7 @@ document.getElementById("rsvp-form").addEventListener("submit", event => {
   const recipient = "pav.prokopii@gmail.com"; // Укажите здесь свою почту, куда должны приходить ответы.
   if (recipient === "pav.prokopii@gmail.com") {
     document.getElementById("form-message").textContent =
-      "Спасибо! Для приёма ответов укажите ваш email в файле script.js (переменная recipient).";
+      "";
     return;
   }
   window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
